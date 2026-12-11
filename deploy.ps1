@@ -4,6 +4,7 @@
 #   .\deploy.ps1                      # construye la imagen con Docker local, la sube y despliega
 #   .\deploy.ps1 -Proyecto otro-id    # a otro proyecto (el cliente, por ejemplo)
 #   .\deploy.ps1 -CloudBuild          # sin Docker local: construye en Cloud Build (--source)
+#   .\deploy.ps1 -Dominio ''          # sin dominio propio: APP_BASE_URL = URL *.run.app
 #
 # Requiere: gcloud autenticado, Docker Desktop (salvo -CloudBuild), el proyecto
 # con facturación vinculada y la infraestructura creada
@@ -22,6 +23,9 @@ param(
   [string] $Proyecto = 'gad-ibarra-documental',
   [string] $Region = 'us-central1',
   [string] $Servicio = 'gestor-documental',
+  # Dominio propio mapeado al servicio (Cloud Run › domain-mappings). Si se
+  # indica, APP_BASE_URL apunta a él y no a la URL *.run.app.
+  [string] $Dominio = 'consorcio-ibarra.consorciosos.com',
   [switch] $CloudBuild
 )
 
@@ -57,6 +61,7 @@ try {
   $url = ''
   try { $url = (gcloud run services describe $Servicio --region $Region --project $Proyecto --format 'value(status.url)' 2>$null) } catch { $url = '' }
   if (-not $url) { $url = 'http://localhost:8080' }
+  if ($Dominio) { $url = "https://$Dominio" }
 
   $vars = @(
     "GCP_PROJECT_ID=$Proyecto",

@@ -147,6 +147,20 @@ organización prohíbe `allUsers`; el servicio se despliega con
 `--no-invoker-iam-check`, que Cloud Run sí permite aquí. En un proyecto fuera
 de la organización se puede usar `--allow-unauthenticated` sin más.
 
+### Dominio propio
+
+La demostración se publica en **https://consorcio-ibarra.consorciosos.com**
+con un *domain mapping* de Cloud Run (gratuito; el certificado TLS lo emite
+Google). Requisitos, una sola vez:
+
+1. El dominio `consorciosos.com` verificado en Google Search Console por la
+   cuenta que ejecuta `gcloud` (o esa cuenta agregada como propietaria de la
+   propiedad ya verificada). Sin esto `domain-mappings create` responde
+   «domain does not appear to be verified».
+2. En el DNS de `consorciosos.com`: `consorcio-ibarra  CNAME  ghs.googlehosted.com`.
+3. `gcloud beta run domain-mappings create --service gestor-documental --domain consorcio-ibarra.consorciosos.com --region us-central1`
+   y luego `.\deploy.ps1` (fija `APP_BASE_URL` al dominio; `-Dominio ''` para volver a la URL *.run.app*).
+
 ### Costo
 
 Todo cabe en la capa gratuita mensual de GCP mientras el uso sea el de una
