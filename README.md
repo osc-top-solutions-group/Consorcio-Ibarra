@@ -139,7 +139,9 @@ cd backend; $env:SGC_ROOT='sgc'; npm run seed; Remove-Item Env:SGC_ROOT
 corrida deja `APP_BASE_URL` apuntando a localhost (la URL no existe todavía):
 ejecútelo una segunda vez para fijarla.
 
-URL actual de la demostración: **https://gestor-documental-2txlkvb5sq-uc.a.run.app**
+URL de la demostración: **https://consorcio-ibarra.consorciosos.com** (dominio propio, activo desde
+el 2026-12-11). La URL de Cloud Run, https://gestor-documental-2txlkvb5sq-uc.a.run.app, sigue
+respondiendo.
 (desplegada el 2026-11-25). Repositorio: https://github.com/osc-top-solutions-group/Consorcio-Ibarra
 
 **Por qué es público sin `--allow-unauthenticated`**: la política de la
